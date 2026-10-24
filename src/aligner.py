@@ -231,6 +231,8 @@ class MFAAligner:
         num_jobs: int = 2,
         clean: bool = True,
         timeout: int = 1800,
+        lang: str = "en",
+        hindi_overrides: str | None = None,
     ):
         """
         Args:
@@ -255,6 +257,11 @@ class MFAAligner:
                 (soundfile "System error" in analyze_alignments).
             timeout: Max seconds to wait for a single align() call.
         """
+        # lang="hi": MFA has no Hindi acoustic model, so Hindi words get an
+        # ARPABET dictionary generated from Epitran (src/hindi.py) and are
+        # aligned with the English model.  See src/hindi.py.
+        self.lang = lang
+        self.hindi_overrides = hindi_overrides
         self.mfa_bin = mfa_bin
         self.mfa_bin_dir = str(Path(mfa_bin).parent)
         self.dictionary = dictionary
@@ -262,6 +269,15 @@ class MFAAligner:
         self.num_jobs = num_jobs
         self.clean = clean
         self.timeout = timeout
+
+    def _english_dict_path(self):
+        """english_us_arpa dictionary (for Latin words inside Hindi text)."""
+        roots = [os.environ.get("MFA_ROOT_DIR"), str(Path.home() / "Documents" / "MFA")]
+        for r in filter(None, roots):
+            cand = Path(r) / "pretrained_models" / "dictionary" / "english_us_arpa.dict"
+            if cand.exists():
+                return cand
+        return None
 
     def _subprocess_env(self) -> dict:
         """
@@ -311,13 +327,29 @@ class MFAAligner:
 
             stem = audio_path.stem
             shutil.copy(audio_path, corpus_dir / f"{stem}{audio_path.suffix}")
-            (corpus_dir / f"{stem}.txt").write_text(transcript, encoding="utf-8")
+            dictionary = self.dictionary
+            if self.lang == "hi":
+                from . import hindi
+
+                (corpus_dir / f"{stem}.txt").write_text(
+                    hindi.prepare_transcript(transcript), encoding="utf-8"
+                )
+                dict_path = tmp / "hindi_arpa.dict"
+                hindi.build_dictionary(
+                    transcript,
+                    dict_path,
+                    overrides_file=self.hindi_overrides,
+                    english_dict=self._english_dict_path(),
+                )
+                dictionary = str(dict_path)
+            else:
+                (corpus_dir / f"{stem}.txt").write_text(transcript, encoding="utf-8")
 
             cmd = [
                 self.mfa_bin,
                 "align",
                 str(corpus_dir),
-                self.dictionary,
+                dictionary,
                 self.acoustic_model,
                 str(output_dir),
                 "--single_speaker",

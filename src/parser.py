@@ -33,8 +33,13 @@ class ScriptParser:
     - Formatting markers: Single \n triggers pose change, \n\n increments paragraph
     """
 
-    def __init__(self):
-        """Initialize the parser with precompiled regex patterns."""
+    def __init__(self, lang: str = "en"):
+        """Initialize the parser with precompiled regex patterns.
+
+        lang: "en" (default) or "hi".  Hindi text is NFC-normalised and the
+        danda (।) becomes "." so downstream punctuation stripping works.
+        """
+        self.lang = (lang or "en").lower()
         self.emotion_pattern = re.compile(r'<(\w+)>')
         # Matches 2 or more newlines (allowing for accidental trailing whitespace)
         self.para_pattern = re.compile(r'\n\s*\n') 
@@ -45,6 +50,10 @@ class ScriptParser:
         Parse the script, extract metadata aligned with the final clean text,
         and clean the string of junk formatting tags.
         """
+        if self.lang == "hi":
+            from .hindi import normalize_text
+            script_text = normalize_text(script_text)
+
         # Step 1: Mimic the old script's structural cleanup safely
         script_text = script_text.replace("-", " ")
         for char in ["[", "]", "/"]:

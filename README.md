@@ -1,5 +1,7 @@
 # ToonToon: High-Performance Unified Animation Pipeline
 
+**English** | [हिन्दी](README.hi.md)
+
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -87,6 +89,39 @@ Script + Audio
 ```
 
 **Zero disk I/O during frame generation** — everything streams through RAM.
+
+## Hindi lip-sync (`--lang hi`)
+
+```bash
+pip install epitran            # Hindi grapheme-to-phoneme
+mfa model download acoustic english_us_arpa
+mfa model download dictionary english_us_arpa
+python main.py --script sample/story_hi.txt --audio voice_hi.wav --lang hi --output hi.mp4
+```
+
+MFA ships **no pretrained Hindi acoustic model** (only a Hindi dictionary, which is just Epitran output),
+so Hindi is aligned *cross-lingually*: each Devanagari word is converted to IPA with Epitran, mapped to
+ARPABET (`src/hindi.py`), and aligned with the English model. Because the output phones are ARPABET, the
+scheduler, blender and renderer are unchanged. Mouth shapes are coarse, so approximate phone identity is
+fine as long as timing is right.
+
+* Write the script in Devanagari; `।` is handled. Latin words inside Hindi text use the English dictionary.
+* Epitran's schwa deletion is imperfect. Fix words with `--hindi_overrides fixes.tsv`
+  (`word<TAB>ipa phones`, e.g. `नमस्ते<TAB>n ə m ə s t e`) or edit `IPA_OVERRIDES` in `src/hindi.py`.
+* Subtitles need a Devanagari font (`apt-get install fonts-noto-core`); `--lang hi` selects Noto Sans Devanagari.
+* `--lang hi` needs `--aligner mfa` (Gentle is English-only).
+
+**Validation status.** On synthetic `espeak-ng` Hindi with known word boundaries (`tools/synth_hindi_test.py`,
+`tools/eval_hindi_alignment.py`): word-start error median 15 ms (79% within one 30 fps frame, 92% within
+100 ms); word ends are worse (64% within one frame; short function words are cut short). **This has not been
+validated on a real human Hindi recording**, which will be harder; run `tools/check_lipsync.py --lang hi`
+on yours.
+
+### Checking lip sync
+
+`python tools/check_lipsync.py --script story.txt --audio voice.wav --lang en|hi` aligns and schedules
+(no rendering) and reports scheduler-vs-alignment fidelity, an aligner-vs-audio correlation against a
+time-shifted null, and bilabial closure.
 
 ## Documentation
 

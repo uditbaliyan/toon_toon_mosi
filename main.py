@@ -15,6 +15,7 @@ import json
 from src.aligner import GentleAligner, MFAAligner
 from src.compositor import FFmpegCompositor
 from src.config import (
+    LANGUAGE_PRESETS,
     BACKGROUND_MUSIC_VOLUME,
     FRAME_RATE,
 )
@@ -103,6 +104,17 @@ def main():
         help="Burn JarToon-style subtitles into the output video",
     )
     parser.add_argument(
+        "--lang",
+        default="en",
+        choices=sorted(LANGUAGE_PRESETS),
+        help="Narration language: en, or hi (Devanagari script; mfa aligner only)",
+    )
+    parser.add_argument(
+        "--hindi_overrides",
+        default=None,
+        help="Optional TSV of 'word<TAB>ipa phones' fixing Hindi G2P mistakes",
+    )
+    parser.add_argument(
         "--aligner",
         default="mfa",
         choices=["mfa", "gentle"],
@@ -130,6 +142,10 @@ def main():
     audio_path = Path(args.audio)
     output_path = Path(args.output)
 
+    if args.lang == "hi" and args.aligner != "mfa":
+        print("[ERROR] --lang hi requires --aligner mfa (Gentle is English-only)")
+        sys.exit(1)
+
     # ── 1. VALIDATE ──────────────────────────────────────────────────────────
     print("[ToonToon] Validating inputs...")
     logger.info("Validating input file paths...")
@@ -150,7 +166,7 @@ def main():
     print("[ToonToon] Parsing annotated script...")
     logger.info(f"Reading target script: {script_path.name}")
     try:
-        script_parser = ScriptParser()
+        script_parser = ScriptParser(lang=args.lang)
         script_text = script_path.read_text(encoding="utf-8")
 
         logger.debug("Executing ScriptParser rules on raw input string...")
@@ -191,7 +207,11 @@ def main():
     logger.info(f"Running forced aligner: {args.aligner}")
     try:
         aligner = (
-            MFAAligner(mfa_bin=args.mfa_bin)
+            MFAAligner(
+                mfa_bin=args.mfa_bin,
+                lang=args.lang,
+                hindi_overrides=args.hindi_overrides,
+            )
             if args.aligner == "mfa"
             else GentleAligner()
         )
@@ -237,7 +257,13 @@ def main():
         try:
             # Place the .ass file alongside the output video
             subtitles_path = output_path.with_suffix(".ass")
-            generate_ass(aligned_words, subtitles_path)
+            preset = LANGUAGE_PRESETS[args.lang]
+            generate_ass(
+                aligned_words,
+                subtitles_path,
+                font=preset["subtitle_font"],
+                upper=preset["subtitle_upper"],
+            )
             print(f"[ToonToon] Subtitles written → {subtitles_path.name}")
             logger.info(f"Subtitle file ready: {subtitles_path.resolve()}")
         except Exception as e:

@@ -202,3 +202,16 @@ PRINT_PROGRESS_EVERY  = 10
 # ============================================================================
 
 BACKGROUND_MUSIC_VOLUME = 0.044
+
+# ============================================================================
+# LANGUAGE SUPPORT
+# ============================================================================
+# en : english_us_arpa dictionary + acoustic model (ARPABET -> PHONEME_MAP).
+# hi : MFA has no Hindi acoustic model.  Hindi words are converted to ARPABET
+#      (src/hindi.py) and aligned with the English model, so PHONEME_MAP is
+#      reused unchanged.  Subtitles need a Devanagari font on the render box
+#      (apt-get install fonts-noto-core).
+LANGUAGE_PRESETS = {
+    "en": {"subtitle_font": "Arial", "subtitle_upper": True},
+    "hi": {"subtitle_font": "Noto Sans Devanagari", "subtitle_upper": False},
+}
