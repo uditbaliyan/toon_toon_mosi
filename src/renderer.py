@@ -16,6 +16,7 @@ Everything else (pose loading, fallback chain, body scaling,
 canvas compositing, coordinate loading) is identical to v6.
 """
 
+import logging
 import cv2
 import numpy as np
 from pathlib import Path
@@ -29,6 +30,10 @@ from .config import (
     POSITIVE_MOUTH_BASE, NEGATIVE_MOUTH_BASE, MOUTHS_PER_SENTIMENT,
 )
 from .mouth_blender import BlendState, blend_mouth_images
+from .idle import is_neutral
+from .expression import crossfade_bodies
+
+logger = logging.getLogger(__name__)
 
 
 class FrameRenderer:
@@ -56,6 +61,7 @@ class FrameRenderer:
         self.mouth_coords_file = self.assets_path / "mouthCoordinates.csv"
         self.manifest_file = self.assets_path / "character_manifest.json"
 
+        self._warned: set = set()
         self.pose_cache:  Dict[str, np.ndarray] = {}
         self.mouth_cache: Dict[str, np.ndarray] = {}
 
@@ -77,7 +83,11 @@ class FrameRenderer:
         # Override configurations from manifest if available
         if self.manifest_data:
             if "dimensions" in self.manifest_data:
-                self.coordinate_scale_factor = self.manifest_data["dimensions"].get("coordinate_scale_factor", COORDINATE_UPSCALE_FACTOR)
+                dims = self.manifest_data["dimensions"]
+                self.coordinate_scale_factor = dims.get(
+                    "coordinate_scale_factor",
+                    dims.get("upscale_factor", COORDINATE_UPSCALE_FACTOR),
+                )
             if "emotions" in self.manifest_data:
                 emotions_dict = self.manifest_data["emotions"]
                 new_folder = {}
@@ -99,6 +109,13 @@ class FrameRenderer:
             self.mouth_coordinates = self._load_mouth_coordinates()
 
         self._available_pose_paths = self._scan_available_poses()
+
+    def _warn_once(self, key: str, msg: str) -> None:
+        """Log a rendering problem once instead of silently dropping the mouth."""
+        if key not in self._warned:
+            self._warned.add(key)
+            logger.warning(msg)
+            print(f"[WARN] {msg}")
 
     # ------------------------------------------------------------------
     # Path helpers
@@ -163,6 +180,8 @@ class FrameRenderer:
         blink_state:  int,
         is_flipped:   bool,
         blend_state:  Optional[BlendState] = None,   # NEW in v7
+        idle:         Optional[tuple] = None,        # (scale_y, scale_x, rot_deg)
+        fade=None,                                   # ExpressionFade or None
     ) -> np.ndarray:
         """
         Render a single animation frame.
@@ -189,20 +208,49 @@ class FrameRenderer:
         else:
             canvas = background.copy()
 
+        body = self._compose_body(emotion_id, pose_id, mouth_id, blink_state, blend_state)
+        if body is None:
+            return canvas
+        if fade is not None:
+            old = self._compose_body(fade.from_emotion, fade.from_pose, mouth_id, blink_state, blend_state)
+            if old is not None:
+                body = crossfade_bodies(old, body, fade.weight)
+
+        if is_flipped:
+            body = cv2.flip(body, 1)
+        body = self._apply_idle(body, idle)
+
+        return self._composite_body_on_canvas(canvas, body)
+
+    def silhouette(self, emotion_id: int, pose_id: int) -> np.ndarray:
+        """Cached low-res boolean silhouette of a pose (blink open); used to match poses."""
+        key = (emotion_id, pose_id)
+        cache = self.__dict__.setdefault("_sil_cache", {})
+        if key not in cache:
+            b = self._load_image(self._resolve_pose_path(emotion_id, pose_id, 0), self.pose_cache)
+            if b is None or b.ndim < 3 or b.shape[2] < 4:
+                cache[key] = np.zeros((108, 96), dtype=bool)
+            else:
+                m = (b[:, :, 3] > 40).astype(np.uint8)
+                cache[key] = cv2.resize(m, (96, 108), interpolation=cv2.INTER_AREA) > 0
+        return cache[key]
+
+    def _compose_body(
+        self, emotion_id: int, pose_id: int, mouth_id: int,
+        blink_state: int, blend_state: Optional[BlendState],
+    ) -> Optional[np.ndarray]:
+        """Pose + mouth composited and scaled (no flip / idle / canvas). None if pose missing."""
         is_positive = (
             bool(self.emotion_positivity[emotion_id])
             if emotion_id < len(self.emotion_positivity)
             else True
         )
-
-        # ── Load pose ──────────────────────────────────────────────────────
         pose_path = self._resolve_pose_path(emotion_id, pose_id, blink_state)
         body = self._load_image(pose_path, self.pose_cache)
         if body is None:
-            return canvas
+            return None
         body = body.copy()
 
-        # ── Load & blend mouth ─────────────────────────────────────────────
         if blend_state is not None:
             mouth = self._load_blended_mouth(blend_state, is_positive)
         else:
@@ -210,20 +258,16 @@ class FrameRenderer:
             mouth = self._load_image(mouth_path, self.mouth_cache)
 
         if mouth is None:
-            body = self._scale_body(body)
-            if is_flipped:
-                body = cv2.flip(body, 1)
-            return self._composite_body_on_canvas(canvas, body)
+            self._warn_once(
+                f"nomouth-{emotion_id}-{mouth_id}-{is_positive}",
+                f"Mouth sprite missing (emotion={emotion_id}, slot={mouth_id}, "
+                f"positive={is_positive}) under {self.mouths_path}; drawing body only.",
+            )
+            return self._scale_body(body)
 
-        # ── Compose ────────────────────────────────────────────────────────
         mouth = self._transform_mouth(mouth, emotion_id, pose_id)
         body  = self._paste_mouth_on_body(body, mouth, emotion_id, pose_id)
-        body  = self._scale_body(body)
-
-        if is_flipped:
-            body = cv2.flip(body, 1)
-
-        return self._composite_body_on_canvas(canvas, body)
+        return self._scale_body(body)
 
     # ------------------------------------------------------------------
     # Mouth loading — plain + blended variants
@@ -318,6 +362,12 @@ class FrameRenderer:
     ) -> np.ndarray:
         pose_index = emotion_id * POSE_COUNT + pose_id
         if pose_index >= len(self.mouth_coordinates):
+            self._warn_once(
+                f"coords-{emotion_id}-{pose_id}",
+                f"No mouth coordinates for emotion={emotion_id} pose={pose_id} "
+                f"(matrix has {len(self.mouth_coordinates)} rows); using pose {pose_id % POSE_COUNT} of emotion 0. "
+                f"Mouth may be misplaced.",
+            )
             pose_index = pose_id % POSE_COUNT
         if pose_index >= len(self.mouth_coordinates):
             return body
@@ -325,6 +375,14 @@ class FrameRenderer:
         coords   = self.mouth_coordinates[pose_index]
         anchor_x = int(coords[0] * self.coordinate_scale_factor)
         anchor_y = int(coords[1] * self.coordinate_scale_factor)
+
+        if anchor_x == 0 and anchor_y == 0:
+            self._warn_once(
+                f"zero-anchor-{self.assets_path.name}",
+                f"Mouth anchor is (0,0) for character '{self.assets_path.name}' "
+                f"(emotion={emotion_id}, pose={pose_id}): mouth coordinates were never set, "
+                f"so the mouth is pasted at the top-left corner. Fill in mouthCoordinates.csv.",
+            )
 
         m_h, m_w = mouth.shape[:2] if mouth.ndim >= 2 else (0, 0)
         if m_h == 0 or m_w == 0:
@@ -335,6 +393,12 @@ class FrameRenderer:
 
         body_h, body_w = body.shape[:2]
         if paste_x + m_w > body_w or paste_y + m_h > body_h:
+            self._warn_once(
+                f"oob-{emotion_id}-{pose_id}",
+                f"Mouth falls outside body (emotion={emotion_id}, pose={pose_id}): "
+                f"mouth {m_w}x{m_h} at ({paste_x},{paste_y}) vs body {body_w}x{body_h}. "
+                f"Check coordinate_scale_factor ({self.coordinate_scale_factor}) in the manifest.",
+            )
             return body
 
         if mouth.ndim == 3 and mouth.shape[2] == 4:
@@ -363,6 +427,52 @@ class FrameRenderer:
         new_h  = int(h * jiggle_factor)
         new_w  = int(w / jiggle_factor)
         return cv2.resize(body, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
+
+    def _apply_idle(self, body: np.ndarray, idle: Optional[tuple]) -> np.ndarray:
+        """
+        One affine warp of the finished body+mouth composite about the feet
+        (bottom-centre). Output has the same size as the input, so canvas
+        placement is unchanged. Neutral/None input returns body untouched
+        (pixel-identical to pre-idle output).
+        """
+        if idle is None or is_neutral(idle):
+            return body
+        sy, sx, rot = idle
+        h, w = body.shape[:2]
+        M = cv2.getRotationMatrix2D((w / 2.0, float(h)), rot, 1.0)
+        M[0, :] *= sx
+        M[1, :] *= sy
+        # re-anchor feet: after scaling, bottom-centre must stay fixed
+        M[0, 2] += (w / 2.0) * (1.0 - sx)
+        M[1, 2] += h * (1.0 - sy)
+        if body.ndim == 3 and body.shape[2] == 4:
+            # Warp only the sprite's bounding box (+margin), uint8 premultiplied.
+            alpha = body[:, :, 3]
+            rows = np.flatnonzero(alpha.any(axis=1))
+            cols = np.flatnonzero(alpha.any(axis=0))
+            if rows.size == 0:
+                return body
+            m = 12
+            y0, y1 = max(0, rows[0] - m), min(h, rows[-1] + 1 + m)
+            x0, x1 = max(0, cols[0] - m), min(w, cols[-1] + 1 + m)
+            roi = body[y0:y1, x0:x1]
+            a3 = cv2.merge([roi[:, :, 3]] * 3)
+            pm = cv2.multiply(roi[:, :, :3], a3, scale=1.0 / 255.0)       # premultiply
+            src = cv2.merge([pm[:, :, 0], pm[:, :, 1], pm[:, :, 2], roi[:, :, 3]])
+            M2 = M.copy()
+            M2[:, 2] += M[:, :2] @ np.array([x0, y0]) - np.array([x0, y0])  # ROI-local coords
+            out = cv2.warpAffine(
+                src, M2, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR,
+                borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0),
+            )
+            oa3 = cv2.merge([out[:, :, 3]] * 3)
+            rgb = cv2.divide(out[:, :, :3], oa3, scale=255.0)               # unpremultiply
+            res = np.zeros_like(body)
+            res[y0:y1, x0:x1, :3] = rgb
+            res[y0:y1, x0:x1, 3] = out[:, :, 3]
+            return res
+        return cv2.warpAffine(body, M, (w, h), flags=cv2.INTER_LINEAR,
+                              borderMode=cv2.BORDER_REPLICATE)
 
     def _composite_body_on_canvas(
         self, canvas: np.ndarray, body: np.ndarray

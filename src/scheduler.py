@@ -356,9 +356,11 @@ _DIPHTHONG_SPLIT = {
 class AnimationScheduler:
     """Produces phonemes[], poses[], emotions[] — all of length frame_count."""
 
-    def __init__(self):
+    def __init__(self, seed=None):
         self.frame_count  = 0
         self.pose_history = []
+        # seed=None keeps legacy (non-deterministic) behaviour
+        self._rng = random.Random(seed) if seed is not None else random
 
     # ──────────────────────────────────────────────────────────────────────
     # PUBLIC ENTRYPOINT
@@ -438,7 +440,7 @@ class AnimationScheduler:
         t = last_t
         while t < (self.frame_count / FRAME_RATE):
             pose_events.append((t, current_pose))
-            dur          = random.uniform(POSE_CHANGE_MIN_SECONDS, POSE_CHANGE_MAX_SECONDS)
+            dur          = self._rng.uniform(POSE_CHANGE_MIN_SECONDS, POSE_CHANGE_MAX_SECONDS)
             t           += dur
             current_pose = self._pick_new_pose()
 
@@ -615,7 +617,7 @@ class AnimationScheduler:
     def _pick_new_pose(self) -> int:
         forbidden = set(self.pose_history[-2:])
         choices   = [p for p in range(POSE_COUNT) if p not in forbidden]
-        pose      = random.choice(choices) if choices else random.randint(0, POSE_COUNT - 1)
+        pose      = self._rng.choice(choices) if choices else self._rng.randint(0, POSE_COUNT - 1)
         self.pose_history.append(pose)
         return pose
 

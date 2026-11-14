@@ -22,6 +22,9 @@ from src.config import (
 from src.parser import ScriptParser
 from src.renderer import FrameRenderer
 from src.scheduler import AnimationScheduler
+from src.expression import (MIN_SILHOUETTE_IOU, build_fade_track, match_poses,
+                            silhouette_iou)
+from src.idle import BlinkStates, build_blink_track, build_motion_track
 from src.mouth_blender import MouthBlender
 from src.subtitle_generator import generate_ass
 
@@ -91,6 +94,18 @@ def main():
     parser.add_argument("--bg_video", default=None, help="Background video (optional)")
     parser.add_argument("--bg_music", default=None, help="Background music (optional)")
     parser.add_argument("--music_volume", default=BACKGROUND_MUSIC_VOLUME, type=float)
+    parser.add_argument(
+        "--idle_intensity", default=0.5, type=float,
+        help="Idle motion + irregular blinking, 0..1. 0 = legacy periodic blink, no motion.",
+    )
+    parser.add_argument(
+        "--expression_fade", default=0.15, type=float,
+        help="Seconds of crossfade when the emotion changes. 0 = hard cut (legacy).",
+    )
+    parser.add_argument(
+        "--seed", default=0, type=int,
+        help="Seed for pose choice, blinks and idle motion (deterministic output).",
+    )
     parser.add_argument(
         "--use_blender",
         default="true",
@@ -280,7 +295,7 @@ def main():
     print("[ToonToon] Scheduling animation frames...")
     logger.info("Evaluating frame scheduler mapping targets across track timelines...")
     try:
-        scheduler = AnimationScheduler()
+        scheduler = AnimationScheduler(seed=args.seed)
         # Add metadata as an explicit keyword argument here:
         phonemes, poses, emotions = scheduler.schedule_frames(
             aligned_words, total_duration, clean_script, parser_metadata=metadata
@@ -385,6 +400,26 @@ def main():
     )
 
     background = None  # TODO: background video support
+
+    fade_track = [None] * total_frames
+    if args.expression_fade > 0:
+        poses = match_poses(emotions, poses, renderer.silhouette)
+        fade_track = build_fade_track(
+            emotions, poses, FRAME_RATE, args.expression_fade,
+            allow=lambda e0, p0, e1, p1: silhouette_iou(
+                renderer.silhouette(e0, p0), renderer.silhouette(e1, p1)) >= MIN_SILHOUETTE_IOU,
+        )
+
+    # Idle tracks (precomputed, deterministic). intensity 0 -> legacy path below.
+    blink_track = motion_track = None
+    if args.idle_intensity > 0:
+        blink_track = build_blink_track(
+            total_frames, FRAME_RATE, args.seed, phonemes,
+            BlinkStates.from_manifest(renderer.manifest_data),
+        )
+        motion_track = build_motion_track(
+            total_frames, FRAME_RATE, args.seed, args.idle_intensity, phonemes
+        )
     start_time = time.time()
     frame_times = []  # rolling window for FPS smoothing
 
@@ -396,7 +431,9 @@ def main():
 
             # Dynamic Blinking resolution from character manifest if present
             blink_state = 0  # default open
-            if renderer.manifest_data and "blinking" in renderer.manifest_data:
+            if blink_track is not None:
+                blink_state = int(blink_track[frame_idx])
+            elif renderer.manifest_data and "blinking" in renderer.manifest_data:
                 blinking_cfg = renderer.manifest_data["blinking"]
                 frame_modulus = blinking_cfg.get("frame_modulus", 60)
                 blink_cycle = frame_idx % frame_modulus
@@ -437,6 +474,8 @@ def main():
                 blink_state,
                 is_flipped=False,
                 blend_state=blend_state,
+                idle=tuple(motion_track[frame_idx]) if motion_track is not None else None,
+                fade=fade_track[frame_idx] if frame_idx < len(fade_track) else None,
             )
             _compositor.write_frame(frame)
 
