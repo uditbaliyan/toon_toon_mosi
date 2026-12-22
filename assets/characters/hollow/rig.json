@@ -1,0 +1,740 @@
+{
+ "version": 1,
+ "style": {
+  "head_color": "#d9c9b5",
+  "shade_color": "#b5a490",
+  "ink_color": "#1b1410",
+  "accent_color": "#ff9f5a",
+  "cheek_color": "#b98f8f",
+  "head_shape": "round",
+  "accessory": "none",
+  "eye_height": -0.1,
+  "eye_gap": 0.31,
+  "body_style": "clothed",
+  "hair": "sides",
+  "hair_color": "#ebe8e0",
+  "glasses": false,
+  "outfit_color": "#4d5d3e",
+  "trouser_color": "#2b2a33",
+  "tie_color": "#e8563a",
+  "mouth_scale": 0.85,
+  "no_marks": false,
+  "head_image": null,
+  "wrinkles": true,
+  "bushy_brows": true,
+  "shirt_color": "#b9b19c",
+  "tie_style": "none",
+  "buttons": true,
+  "neck_length": 16.0,
+  "nose": true,
+  "eye_style": "staring",
+  "mouth_style": "horror",
+  "mouth_drop": 0.5,
+  "build": "thin",
+  "marks": "vein,sweat"
+ },
+ "poses": {
+  "explain": [
+   {
+    "tilt": 0,
+    "dx": 0,
+    "dy": 34,
+    "lean": 10,
+    "slouch": 24,
+    "arms": [
+     [
+      -18,
+      -8
+     ],
+     [
+      22,
+      40
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 4,
+    "dx": 10,
+    "dy": 34,
+    "lean": 18,
+    "slouch": 30,
+    "arms": [
+     [
+      -20,
+      -10
+     ],
+     [
+      70,
+      95
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -5,
+    "dx": -8,
+    "dy": 34,
+    "lean": 2,
+    "slouch": 18,
+    "arms": [
+     [
+      -65,
+      -105
+     ],
+     [
+      24,
+      12
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 0,
+    "dx": 0,
+    "dy": 34,
+    "lean": 10,
+    "slouch": 24,
+    "arms": [
+     [
+      -50,
+      -20
+     ],
+     [
+      50,
+      20
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 6,
+    "dx": 14,
+    "dy": 30,
+    "lean": 22,
+    "slouch": 32,
+    "arms": [
+     [
+      -24,
+      -12
+     ],
+     [
+      95,
+      135
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     true
+    ],
+    "slope": 16
+   }
+  ],
+  "happy": [
+   {
+    "tilt": -6,
+    "dx": 0,
+    "dy": 24,
+    "lean": 10,
+    "slouch": 24,
+    "arms": [
+     [
+      -112,
+      -160
+     ],
+     [
+      112,
+      160
+     ]
+    ],
+    "stance": 66,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 8,
+    "dx": 12,
+    "dy": 26,
+    "lean": 20,
+    "slouch": 29,
+    "arms": [
+     [
+      -30,
+      -10
+     ],
+     [
+      110,
+      160
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -8,
+    "dx": -10,
+    "dy": 28,
+    "lean": 2,
+    "slouch": 19,
+    "arms": [
+     [
+      -100,
+      -150
+     ],
+     [
+      100,
+      150
+     ]
+    ],
+    "stance": 76,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 0,
+    "dx": 0,
+    "dy": 22,
+    "lean": 10,
+    "slouch": 24,
+    "arms": [
+     [
+      -45,
+      25
+     ],
+     [
+      45,
+      -25
+     ]
+    ],
+    "stance": 71,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 10,
+    "dx": 14,
+    "dy": 30,
+    "lean": 24,
+    "slouch": 32,
+    "arms": [
+     [
+      -120,
+      -165
+     ],
+     [
+      30,
+      12
+     ]
+    ],
+    "stance": 61,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   }
+  ],
+  "sad": [
+   {
+    "tilt": 10,
+    "dx": 8,
+    "dy": 74,
+    "lean": 24,
+    "slouch": 46,
+    "arms": [
+     [
+      -8,
+      -4
+     ],
+     [
+      8,
+      4
+     ]
+    ],
+    "stance": 48,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 14,
+    "dx": 14,
+    "dy": 82,
+    "lean": 28,
+    "slouch": 52,
+    "arms": [
+     [
+      -12,
+      -6
+     ],
+     [
+      34,
+      150
+     ]
+    ],
+    "stance": 48,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -9,
+    "dx": -10,
+    "dy": 72,
+    "lean": -2,
+    "slouch": 4,
+    "arms": [
+     [
+      -10,
+      -2
+     ],
+     [
+      14,
+      6
+     ]
+    ],
+    "stance": 48,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 6,
+    "dx": 4,
+    "dy": 78,
+    "lean": 20,
+    "slouch": 42,
+    "arms": [
+     [
+      20,
+      100
+     ],
+     [
+      -20,
+      -100
+     ]
+    ],
+    "stance": 48,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 16,
+    "dx": 16,
+    "dy": 86,
+    "lean": 30,
+    "slouch": 54,
+    "arms": [
+     [
+      -6,
+      -2
+     ],
+     [
+      10,
+      4
+     ]
+    ],
+    "stance": 48,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   }
+  ],
+  "angry": [
+   {
+    "tilt": -4,
+    "dx": 0,
+    "dy": 40,
+    "lean": 10,
+    "slouch": 24,
+    "arms": [
+     [
+      18,
+      108
+     ],
+     [
+      -18,
+      -108
+     ]
+    ],
+    "stance": 71,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 0,
+    "dx": 0,
+    "dy": 38,
+    "lean": 10,
+    "slouch": 24,
+    "arms": [
+     [
+      -55,
+      -168
+     ],
+     [
+      55,
+      168
+     ]
+    ],
+    "stance": 81,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 6,
+    "dx": 8,
+    "dy": 40,
+    "lean": 18,
+    "slouch": 30,
+    "arms": [
+     [
+      -45,
+      20
+     ],
+     [
+      45,
+      -20
+     ]
+    ],
+    "stance": 86,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -6,
+    "dx": -8,
+    "dy": 42,
+    "lean": 4,
+    "slouch": 18,
+    "arms": [
+     [
+      -70,
+      -115
+     ],
+     [
+      90,
+      112
+     ]
+    ],
+    "stance": 76,
+    "point": [
+     false,
+     true
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 3,
+    "dx": 4,
+    "dy": 44,
+    "lean": 14,
+    "slouch": 24,
+    "arms": [
+     [
+      -30,
+      -6
+     ],
+     [
+      30,
+      6
+     ]
+    ],
+    "stance": 91,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   }
+  ],
+  "confused": [
+   {
+    "tilt": -12,
+    "dx": -4,
+    "dy": 34,
+    "lean": 6,
+    "slouch": 20,
+    "arms": [
+     [
+      -14,
+      -6
+     ],
+     [
+      40,
+      165
+     ]
+    ],
+    "stance": 51,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 10,
+    "dx": 8,
+    "dy": 34,
+    "lean": 18,
+    "slouch": 30,
+    "arms": [
+     [
+      -60,
+      -25
+     ],
+     [
+      60,
+      28
+     ]
+    ],
+    "stance": 51,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -14,
+    "dx": -10,
+    "dy": 36,
+    "lean": 0,
+    "slouch": 16,
+    "arms": [
+     [
+      -20,
+      -8
+     ],
+     [
+      50,
+      175
+     ]
+    ],
+    "stance": 48,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 14,
+    "dx": 10,
+    "dy": 34,
+    "lean": 22,
+    "slouch": 32,
+    "arms": [
+     [
+      -40,
+      -140
+     ],
+     [
+      22,
+      8
+     ]
+    ],
+    "stance": 51,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -8,
+    "dx": 0,
+    "dy": 34,
+    "lean": 4,
+    "slouch": 20,
+    "arms": [
+     [
+      -72,
+      -30
+     ],
+     [
+      72,
+      30
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   }
+  ],
+  "rq": [
+   {
+    "tilt": 8,
+    "dx": 6,
+    "dy": 30,
+    "lean": 16,
+    "slouch": 28,
+    "arms": [
+     [
+      -18,
+      -8
+     ],
+     [
+      75,
+      170
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     true
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -6,
+    "dx": -6,
+    "dy": 30,
+    "lean": 4,
+    "slouch": 20,
+    "arms": [
+     [
+      -60,
+      -100
+     ],
+     [
+      70,
+      100
+     ]
+    ],
+    "stance": 61,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 4,
+    "dx": 4,
+    "dy": 34,
+    "lean": 14,
+    "slouch": 24,
+    "arms": [
+     [
+      -22,
+      -8
+     ],
+     [
+      100,
+      70
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": -10,
+    "dx": -10,
+    "dy": 28,
+    "lean": 0,
+    "slouch": 18,
+    "arms": [
+     [
+      -88,
+      -150
+     ],
+     [
+      30,
+      12
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   },
+   {
+    "tilt": 10,
+    "dx": 10,
+    "dy": 32,
+    "lean": 20,
+    "slouch": 30,
+    "arms": [
+     [
+      -35,
+      -15
+     ],
+     [
+      35,
+      -165
+     ]
+    ],
+    "stance": 56,
+    "point": [
+     false,
+     false
+    ],
+    "slope": 16
+   }
+  ]
+ }
+}

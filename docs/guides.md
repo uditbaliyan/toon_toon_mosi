@@ -1,5 +1,7 @@
 # Character Onboarding & Asset Mapping Guide
 
+> **Looking for the quick path?** See [How to Add a Character](how_to_add_a_character.md), which covers `tools/make_character.py` (generates all assets and mouth anchors) and `tools/validate_character.py`. Note that the renderer only reads `dimensions`, `emotions`, `mouth_coordinates_matrix` and `blinking.states.*.id` from the manifest; other keys (`phonemes`, `pose_mouth_anchors`, `EMOTION_POSE_OFFSET`, ...) are ignored.
+
 This guide explains how to onboard custom characters, structure asset folders, define parameters in `character_manifest.json`, and map mouth anchors using the coordinates matrix.
 
 ---
