@@ -1,0 +1,11 @@
+<explain> Today we are testing every pose. First, I explain how this works. Watch my mouth move with each word. Bob and Mary bought five blue balloons. Please tell me if the timing looks right.
+
+<happy> This is wonderful news and I am so happy. We finally finished the whole project. Everyone loved the funny video we made. You should see the smiles on their faces. What a beautiful and joyful day for us.
+
+<sad> I am sorry, but I feel very sad today. My old friend moved far away from home. The house is quiet and empty without him. Nobody calls me in the evening anymore. I really miss the way we used to talk.
+
+<angry> Who broke my favourite cup this morning? I told you not to touch my things. This is the third time it has happened. You never listen to a word I say. Stop making excuses and clean it up now.
+
+<confused> Wait, I do not understand what you mean. Did you say the meeting was on Monday or Friday? The map shows two roads going the same way. Why would anyone put the door on the roof? Nothing about this makes any sense to me.
+
+<rq> So why should we even care about this? Who would not want a better animation? Is it really that hard to check the lips? What happens when the voice and mouth disagree? Now you know, so judge it for yourself.

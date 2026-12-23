@@ -11,13 +11,13 @@
   "eye_height": -0.1,
   "eye_gap": 0.31,
   "body_style": "clothed",
-  "hair": "bob",
+  "hair": "wavy",
   "hair_color": "#2a1d2e",
   "glasses": false,
   "outfit_color": "#2a9d8f",
   "trouser_color": "#3a3f58",
   "tie_color": "#ff6f61",
-  "mouth_scale": 1.0,
+  "mouth_scale": 0.65,
   "no_marks": false,
   "head_image": null,
   "wrinkles": false,
@@ -38,7 +38,9 @@
   "mouth_style": "cartoon",
   "mouth_drop": 0.45,
   "build": "slim",
-  "marks": "sparkles,tear,vein,sweat"
+  "marks": "sparkles,tear,vein,sweat",
+  "arm_style": "smooth",
+  "body_rig": "full"
  },
  "poses": {
   "explain": [
@@ -66,7 +68,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "stand"
    },
    {
     "tilt": 0.0,
@@ -92,7 +96,9 @@
     "point": [
      true,
      false
-    ]
+    ],
+    "face": "glance",
+    "legs": "shiftL"
    },
    {
     "tilt": 0.0,
@@ -118,7 +124,9 @@
     "point": [
      true,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "shiftR"
    },
    {
     "tilt": 7.0,
@@ -144,7 +152,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "up",
+    "legs": "cross"
    },
    {
     "tilt": 0.0,
@@ -170,7 +180,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "arc",
+    "legs": "stand"
    }
   ],
   "happy": [
@@ -198,7 +210,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "arc",
+    "legs": "kick"
    },
    {
     "tilt": 0.0,
@@ -224,7 +238,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "shy"
    },
    {
     "tilt": 11.6,
@@ -250,7 +266,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "arc",
+    "legs": "wide"
    },
    {
     "tilt": 0.0,
@@ -276,7 +294,9 @@
     "point": [
      true,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "shiftL"
    },
    {
     "tilt": 1.6,
@@ -302,7 +322,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "arc",
+    "legs": "kick"
    }
   ],
   "sad": [
@@ -330,7 +352,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "rest",
+    "legs": "shy"
    },
    {
     "tilt": 20.0,
@@ -356,7 +380,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "stand"
    },
    {
     "tilt": 0.0,
@@ -382,7 +408,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "rest",
+    "legs": "shy"
    },
    {
     "tilt": 8.0,
@@ -408,7 +436,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "cross"
    },
    {
     "tilt": 0.0,
@@ -434,7 +464,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "rest",
+    "legs": "shy"
    }
   ],
   "angry": [
@@ -462,7 +494,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "wide"
    },
    {
     "tilt": 10.0,
@@ -488,7 +522,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "squeeze",
+    "legs": "wide"
    },
    {
     "tilt": -18.0,
@@ -514,7 +550,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "squeeze",
+    "legs": "stand"
    },
    {
     "tilt": 6.8,
@@ -540,7 +578,9 @@
     "point": [
      true,
      false
-    ]
+    ],
+    "face": "glance",
+    "legs": "wide"
    },
    {
     "tilt": 0.0,
@@ -566,7 +606,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "shiftR"
    }
   ],
   "confused": [
@@ -594,7 +636,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "up",
+    "legs": "shiftL"
    },
    {
     "tilt": 10.7,
@@ -620,7 +664,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "up",
+    "legs": "stand"
    },
    {
     "tilt": -12.2,
@@ -646,7 +692,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "glance",
+    "legs": "cross"
    },
    {
     "tilt": 6.4,
@@ -672,7 +720,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "shiftR"
    },
    {
     "tilt": 0.7,
@@ -698,7 +748,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "up",
+    "legs": "shy"
    }
   ],
   "rq": [
@@ -726,7 +778,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "up",
+    "legs": "wide"
    },
    {
     "tilt": 0.7,
@@ -752,7 +806,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "cross"
    },
    {
     "tilt": 5.9,
@@ -778,7 +834,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "glance",
+    "legs": "shiftL"
    },
    {
     "tilt": 2.7,
@@ -804,7 +862,9 @@
     "point": [
      true,
      false
-    ]
+    ],
+    "face": null,
+    "legs": "shiftR"
    },
    {
     "tilt": 9.5,
@@ -830,7 +890,9 @@
     "point": [
      false,
      false
-    ]
+    ],
+    "face": "arc",
+    "legs": "stand"
    }
   ]
  }

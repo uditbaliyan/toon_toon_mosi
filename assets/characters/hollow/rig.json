@@ -25,13 +25,22 @@
   "shirt_color": "#b9b19c",
   "tie_style": "none",
   "buttons": true,
+  "outfit_style": "cardigan",
+  "sleeves": "long",
+  "lashes": false,
+  "earrings": false,
+  "arm_length": 0.82,
+  "leg_color": null,
   "neck_length": 16.0,
+  "eye_scale": 1.0,
   "nose": true,
   "eye_style": "staring",
   "mouth_style": "horror",
   "mouth_drop": 0.5,
   "build": "thin",
-  "marks": "vein,sweat"
+  "marks": "vein,sweat",
+  "arm_style": "classic",
+  "body_rig": "full"
  },
  "poses": {
   "explain": [
@@ -56,7 +65,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    },
    {
     "tilt": 4,
@@ -79,7 +89,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftL"
    },
    {
     "tilt": -5,
@@ -102,7 +113,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftR"
    },
    {
     "tilt": 0,
@@ -125,7 +137,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "wide"
    },
    {
     "tilt": 6,
@@ -148,7 +161,8 @@
      false,
      true
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    }
   ],
   "happy": [
@@ -173,7 +187,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    },
    {
     "tilt": 8,
@@ -196,7 +211,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftL"
    },
    {
     "tilt": -8,
@@ -219,7 +235,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftR"
    },
    {
     "tilt": 0,
@@ -242,7 +259,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "wide"
    },
    {
     "tilt": 10,
@@ -265,7 +283,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    }
   ],
   "sad": [
@@ -290,7 +309,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    },
    {
     "tilt": 14,
@@ -313,7 +333,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftL"
    },
    {
     "tilt": -9,
@@ -336,7 +357,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftR"
    },
    {
     "tilt": 6,
@@ -359,7 +381,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "wide"
    },
    {
     "tilt": 16,
@@ -382,7 +405,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    }
   ],
   "angry": [
@@ -407,7 +431,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    },
    {
     "tilt": 0,
@@ -430,7 +455,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftL"
    },
    {
     "tilt": 6,
@@ -453,7 +479,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftR"
    },
    {
     "tilt": -6,
@@ -476,7 +503,8 @@
      false,
      true
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "wide"
    },
    {
     "tilt": 3,
@@ -499,7 +527,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    }
   ],
   "confused": [
@@ -524,7 +553,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    },
    {
     "tilt": 10,
@@ -547,7 +577,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftL"
    },
    {
     "tilt": -14,
@@ -570,7 +601,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftR"
    },
    {
     "tilt": 14,
@@ -593,7 +625,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "wide"
    },
    {
     "tilt": -8,
@@ -616,7 +649,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    }
   ],
   "rq": [
@@ -641,7 +675,8 @@
      false,
      true
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    },
    {
     "tilt": -6,
@@ -664,7 +699,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftL"
    },
    {
     "tilt": 4,
@@ -687,7 +723,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "shiftR"
    },
    {
     "tilt": -10,
@@ -710,7 +747,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "wide"
    },
    {
     "tilt": 10,
@@ -733,7 +771,8 @@
      false,
      false
     ],
-    "slope": 16
+    "slope": 16,
+    "legs": "stand"
    }
   ]
  }
